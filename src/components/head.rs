@@ -5,27 +5,14 @@
 
 use super::*;
 
-/// Addresses of generated files that pages load.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct PageAssets {
-    pub theme_css: String,
-    pub theme_lab_script: String,
-}
-
 #[component]
-pub fn Head(assets: PageAssets) -> Element {
+pub fn Head(theme_css: String) -> Element {
     let site = use_context::<Arc<Site>>();
     let route = use_context::<Route>();
     let config = &site.config;
 
     let page = PageSummary::of(&route, &site);
-    // The same page, search engines should only list it once.
-    let listed = if route == Route::EasyReadMe {
-        &Route::EasyAbout
-    } else {
-        &route
-    };
-    let url = config.absolute_url(&listed.path());
+    let url = config.absolute_url(&route.path());
     let image_url = config.absolute_url(&page.image_url);
     let image_alt = page
         .image_alt
@@ -84,11 +71,8 @@ pub fn Head(assets: PageAssets) -> Element {
             }
             // Runs before anything is shown, so a dark page never flashes white.
             script { dangerous_inner_html: include_str!("../scripts/head.js") }
-            link { rel: "stylesheet", href: "{assets.theme_css}" }
+            link { rel: "stylesheet", href: "{theme_css}" }
             link { rel: "stylesheet", href: STYLESHEET }
-            if route == Route::Theme {
-                script { r#type: "module", src: "{assets.theme_lab_script}" }
-            }
         }
     }
 }
@@ -123,29 +107,20 @@ impl PageSummary {
                 image_alt: Some(site.config.headshot_alt.clone()),
                 ..page("About", &site.config.site_description)
             },
-            Route::PostList(collection) => {
+            Route::PostList => {
                 let page = page("All posts", "This page is an index of all blog posts.");
-                match site.posts_in(*collection).first() {
+                match site.posts.first() {
                     Some(newest) => page.with_hero_of(newest),
                     None => page,
                 }
             }
-            Route::Post(collection, slug) => site.post(*collection, slug).map_or_else(
+            Route::Post(slug) => site.post(slug).map_or_else(
                 || page("", ""),
                 |post| Self {
                     dates: Some((post.published, post.modified)),
                     ..page(&post.title, &post.preview(Self::DESCRIPTION)).with_hero_of(post)
                 },
             ),
-            Route::EasyAbout | Route::EasyReadMe => Self {
-                image_url: "/easy-abc/easyHero.png".to_owned(),
-                image_alt: Some("Easy logo.".to_owned()),
-                ..page(
-                    "EasyABC",
-                    "Create and host a blog for free using GitHub Pages.",
-                )
-            },
-            Route::Theme => page("EasyABC Theme", "Viewing and applying themes for EasyABC."),
             Route::NotFound => page("Page not found", "There is no page at this address."),
         }
     }

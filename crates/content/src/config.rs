@@ -22,8 +22,6 @@ pub struct SiteConfig {
     pub favicon_url: String,
     pub favicon_type: String,
     pub social_links: Vec<SocialLink>,
-    /// Whether the pages that explain and demo the blog creator are part of the site.
-    pub easy_abc_enabled: bool,
     pub theme: Theme,
 }
 
@@ -76,7 +74,6 @@ impl SiteConfig {
                 .iter()
                 .map(|(platform, account)| SocialLink::new(*platform, account))
                 .collect(),
-            easy_abc_enabled: settings.easy_abc_enabled,
             theme: Theme {
                 primary: settings.primary_color,
                 variant: settings.theme_variant,
@@ -142,8 +139,6 @@ struct Settings {
     default_social_image_path: Option<String>,
     favicon_path: Option<String>,
     favicon_type: Option<String>,
-    #[serde(default)]
-    easy_abc_enabled: bool,
     site_title: Option<String>,
     site_description: Option<String>,
     #[serde(default)]

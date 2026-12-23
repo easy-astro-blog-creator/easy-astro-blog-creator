@@ -49,5 +49,5 @@ use self::{
 
 pub use self::{
     plain_text::PlainText,
-    renderer::{MarkdownErr, MarkdownRenderer, RenderedMarkdown},
+    renderer::{MarkdownErr, MarkdownRenderer},
 };

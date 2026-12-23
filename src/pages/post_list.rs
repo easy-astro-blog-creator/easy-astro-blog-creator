@@ -1,21 +1,21 @@
 //! easy-abc - Post list
 //! ====================
 //!
-//! All posts of a collection, the most recently changed first.
+//! All posts, the most recently changed first.
 
 use super::*;
 
 #[component]
-pub fn PostList(collection: Collection) -> Element {
+pub fn PostList() -> Element {
     let site = use_context::<Arc<Site>>();
-    if site.posts_in(collection).is_empty() {
+    if site.posts.is_empty() {
         return rsx! {
             p { class: "my-auto", "No posts yet." }
         };
     }
     rsx! {
         ul { class: "post-list flex w-full list-none flex-col items-start py-4 md:w-[70svw] md:px-[7svw]",
-            for post in site.posts_in(collection) {
+            for post in &site.posts {
                 PostListItem { key: "{post.slug}", post: post.clone() }
             }
         }

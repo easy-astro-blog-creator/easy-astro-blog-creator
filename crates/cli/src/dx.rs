@@ -11,7 +11,7 @@ pub struct Dx<'a>(pub &'a SiteRoot);
 impl Dx<'_> {
     /// The version this project is tested with.
     pub const VERSION: &'static str = "0.7.12";
-    /// Where `dx` puts the program for the finished site.
+    /// Where `dx` puts the program for the finished site, in a folder that it always calls `web`.
     const PROGRAM_DIR: &'static str = "target/easy-abc";
 
     /// Shows the blog and keeps it up to date until the author stops it.
@@ -39,7 +39,7 @@ impl Dx<'_> {
     fn run(&self, arguments: &[&str]) -> Result<(), CliErr> {
         let status = Command::new("dx")
             .args(arguments)
-            .args(["--web", "--fullstack"])
+            .arg("--server")
             // Without the warning that `dx` is newer than the library, which is fine.
             .env("DIOXUS_LOG", "error,dx=info,dx::workspace=off")
             .current_dir(self.0.path())
@@ -49,7 +49,7 @@ impl Dx<'_> {
     }
 
     fn run_program(&self, arguments: &[&str]) -> Result<(), CliErr> {
-        let program = self.0.path().join(Self::PROGRAM_DIR).join("server");
+        let program = self.0.path().join(Self::PROGRAM_DIR).join("web/server");
         let program = program.with_extension(EXE_EXTENSION);
         let status = Command::new(&program)
             .args(arguments)

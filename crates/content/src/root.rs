@@ -17,8 +17,6 @@ impl SiteRoot {
     pub const CONFIG_FILE: &str = "public/easyAbcUserConfig.toml";
     pub const PUBLIC_DIR: &str = "public";
     pub const BLOG_DIR: &str = "public/personal-blog/blog";
-    pub const EASY_DIR: &str = "src/content/easy";
-    pub const READ_ME: &str = "README.md";
 
     /// Returns the nearest folder, starting at `start` and going up, that contains the settings file.
     pub fn find(start: &Path) -> Result<Self, SiteRootErr> {
@@ -49,16 +47,6 @@ impl SiteRoot {
     #[must_use]
     pub fn blog_dir(&self) -> PathBuf {
         self.0.join(Self::BLOG_DIR)
-    }
-
-    #[must_use]
-    pub fn easy_dir(&self) -> PathBuf {
-        self.0.join(Self::EASY_DIR)
-    }
-
-    #[must_use]
-    pub fn read_me(&self) -> PathBuf {
-        self.0.join(Self::READ_ME)
     }
 
     /// Shortens a path inside the blog for messages, always with forward slashes.

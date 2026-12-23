@@ -6,28 +6,20 @@
 mod about;
 mod carousel;
 mod document;
+mod not_found;
 mod post;
 mod post_list;
 mod problems;
-mod simple;
 
 use std::sync::Arc;
 
 use dioxus::prelude::*;
-use easy_abc_content::{Collection, Hero, ImageSize, Post, PreviewSize, Problems, Site, Slug};
+use easy_abc_content::{Hero, ImageSize, Post, PreviewSize, Problems, Site, Slug};
 
 use self::{
-    about::About,
-    carousel::Carousel,
-    post::PostPage,
-    post_list::PostList,
-    simple::{NotFound, ReadMe, ThemePage},
+    about::About, carousel::Carousel, not_found::NotFound, post::PostPage, post_list::PostList,
 };
-use crate::{
-    components::*,
-    route::Route,
-    theme_lab::{ThemeLab, ThemeLabProps},
-};
+use crate::{components::*, route::Route};
 
 pub use self::{
     document::{Document, DocumentProps},

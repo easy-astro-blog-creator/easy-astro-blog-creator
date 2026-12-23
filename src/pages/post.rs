@@ -6,9 +6,9 @@
 use super::*;
 
 #[component]
-pub fn PostPage(collection: Collection, slug: Slug) -> Element {
+pub fn PostPage(slug: Slug) -> Element {
     let site = use_context::<Arc<Site>>();
-    let Some(post) = site.post(collection, &slug) else {
+    let Some(post) = site.post(&slug) else {
         return rsx! {};
     };
     rsx! {

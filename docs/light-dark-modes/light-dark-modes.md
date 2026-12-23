@@ -1,10 +1,6 @@
----
-title: 'Tailwind Dark Mode: With or Without Javascript.'
-description: 'How to support dark mode, user theme preference, Javascript theme toggles, and disabled Javascript.'
-pubDate: 2024-02-18
-heroImage: './hero.jpg'
-heroAlt: 'A hero!'
----
+# Tailwind Dark Mode: With or Without Javascript.
+
+![A hero!](./hero.jpg)
 
 If you want respect the users preference of light mode or dark mode, web browsers have you covered with the CSS media query `@media (prefers-color-scheme: dark)`. This allows your page to render in the users prefered theme using CSS. And it works with or without Javascript!
 

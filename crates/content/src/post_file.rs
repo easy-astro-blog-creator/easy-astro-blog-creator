@@ -5,7 +5,7 @@
 
 use super::*;
 
-/// A Markdown file somewhere below the folder of a collection.
+/// A Markdown file somewhere below the folder of the posts.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PostFile {
     pub path: PathBuf,
@@ -76,12 +76,10 @@ impl PostFile {
     }
 
     /// The name of the file, or of its folder when it is called `index.md`.
-    fn slug(path: &Path, collection_folder: &Path) -> Option<Slug> {
+    fn slug(path: &Path, blog_folder: &Path) -> Option<Slug> {
         let folder = path.parent()?;
         let mut name = path.file_stem()?.to_string_lossy();
-        if HeadingSlugger::slug(name.trim_start_matches('_')) == "index"
-            && folder != collection_folder
-        {
+        if HeadingSlugger::slug(name.trim_start_matches('_')) == "index" && folder != blog_folder {
             name = folder.file_name()?.to_string_lossy();
         }
         Slug::from_file_name(name.trim_start_matches('_'))

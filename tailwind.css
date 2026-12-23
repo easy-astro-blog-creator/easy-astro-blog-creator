@@ -1,8 +1,7 @@
 /* The site's stylesheet. `dx` runs Tailwind CSS on this file and writes assets/tailwind.css. */
 @import "tailwindcss" source(none);
-@source "./src/**/*.{rs,md}";
+@source "./src/**/*.rs";
 @source "./public/personal-blog/blog/**/*.md";
-@source "./README.md";
 /* The heading that screen readers find above footnotes. */
 @source inline("sr-only");
 @plugin "@tailwindcss/typography";

@@ -36,7 +36,6 @@ impl GitDates {
                 "--no-show-signature",
                 "--",
                 SiteRoot::BLOG_DIR,
-                SiteRoot::EASY_DIR,
             ],
         );
         Self::parse(&log.unwrap_or_default())

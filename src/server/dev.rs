@@ -18,7 +18,7 @@ impl DevServer {
     pub fn serve() -> Result<(), ServerErr> {
         let loader = SiteLoader {
             root: SiteRoot::find(Path::new("."))?,
-            client: ClientBuild::find()?,
+            built_by_dx: Folder::built_by_dx()?,
             markdown: MarkdownRenderer::new(),
             rsx_changes: Arc::default(),
         };
@@ -83,7 +83,7 @@ impl DevServer {
             }
         };
         let site = &renderer.site;
-        if path == renderer.assets.theme_css {
+        if path == renderer.theme_css_path {
             return MediaType::CSS.respond(renderer.theme_css.clone());
         }
         if let Some(image) = site.images().get(path) {
@@ -109,22 +109,22 @@ impl DevServer {
     fn static_file(&self, path: &str) -> Option<Response> {
         [
             Folder::published_files(&self.loader.root),
-            Folder::all_files(&self.loader.client.folder),
+            Folder::all_files(&self.loader.built_by_dx),
         ]
         .into_iter()
         .flatten()
         .flatten()
-        .find(|file| file.url_path == path && path != "/index.html")
+        .find(|file| file.url_path == path)
         .map(|file| MediaType::respond_with_file(&file.source))
     }
 }
 
-type Fingerprint = ([Vec<FolderFile>; 2], Option<SystemTime>);
+type Fingerprint = Vec<FolderFile>;
 
 /// Everything it takes to read the site again.
 struct SiteLoader {
     root: SiteRoot,
-    client: ClientBuild,
+    built_by_dx: PathBuf,
     markdown: MarkdownRenderer,
     rsx_changes: Arc<RsxChanges>,
 }
@@ -132,10 +132,7 @@ struct SiteLoader {
 impl SiteLoader {
     /// All files of the author, and when they were changed.
     fn fingerprint(&self) -> Fingerprint {
-        let folders = [self.root.public_dir(), self.root.path().join("src/content")];
-        let files = folders.map(|folder| Folder::all_files(&folder).unwrap_or_default());
-        let read_me = fs::metadata(self.root.read_me()).and_then(|file| file.modified());
-        (files, read_me.ok())
+        Folder::all_files(&self.root.public_dir()).unwrap_or_default()
     }
 
     fn load(&self) -> Result<Arc<Renderer>, Problems> {
@@ -143,7 +140,6 @@ impl SiteLoader {
             .inspect_err(|problems| println!("{problems}"))?;
         Ok(Arc::new(Renderer::new(
             Arc::new(site),
-            &self.client,
             Some(self.rsx_changes.clone()),
         )))
     }

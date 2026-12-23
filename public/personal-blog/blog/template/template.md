@@ -72,7 +72,7 @@ You can adjust the size and even add captions like:
 <p class="caption">The Caption</p>
 ```
 
-See [this post for more information about images](https://shelbyjenkins.github.io/easy/blog/easy-a-b-c-markdown-specifics/).
+See [this guide for more information about images](https://github.com/easy-astro-blog-creator/easy-astro-blog-creator/blob/main/docs/easy-a-b-c-markdown-specifics/easy-a-b-c-markdown-specifics.md).
 
 ## Removing Posts
 

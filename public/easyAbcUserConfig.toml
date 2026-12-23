@@ -1,4 +1,4 @@
-# The settings of your blog. Change what is between the quotes, or true to false, then save.
+# The settings of your blog. Change what is between the quotes, then save.
 # Everything after a # is an explanation. A # in front of a setting switches it off.
 
 # General site info
@@ -9,7 +9,6 @@ first_name = "shelby"
 github_username = "shelbyjenkins"
 
 # A hex color value. This is used to set the primary color of the site.
-# Check out https://shelbyjenkins.github.io/easy/theme/ for a live demo.
 primary_color = "#40a1e6" # Curious Blue
 # How the other colors are chosen: neutral, vibrant, complementary, triadic or analogous
 theme_variant = "complementary"
@@ -35,9 +34,6 @@ favicon_path = "personal-blog/favicon.png"
 # See https://www.w3.org/2005/10/howto-favicon
 # image/svg+xml or image/png
 favicon_type = "image/png"
-
-# Build and deploy with the EasyABC section of the site included. Disable for personal blogs.
-easy_abc_enabled = true
 
 # Feel free to edit the following, but it's optional.
 # The blog's title and description are made from your name unless you write your own here.

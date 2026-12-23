@@ -1,12 +1,8 @@
----
-title: 'EasyABC Markdown Specifics'
-description: 'This is a guide for specific markdown syntax used in EasyABC.'
-pubDate: 2024-01-24
-heroImage: './hero.jpg'
-heroAlt: 'A hero!'
----
+# EasyABC Markdown Specifics
 
-This is a guide for specific markdown syntax used in EasyABC. It is in addition to the [general markdown guide.](/easy/blog/markdown-style-guide/)
+![A hero!](./hero.jpg)
+
+This is a guide for specific markdown syntax used in EasyABC. It is in addition to the [general markdown guide.](../markdown-style-guide/markdown-style-guide.md)
 
 <h3> TL;DR </h3>
 
@@ -53,16 +49,6 @@ EasyABC understands the syntax of the [remark-imgattr](https://github.com/Oliver
   ')
 ```
 
-![This for example sets an image to 33vw and centers it. But this is a bit verbose!](./example.png)(
-style: '
-width: 36vw;
-display: flex;
-margin-right: auto;
-margin-left: auto;
-margin-bottom: 2em;
-margin-top: 1em;
-')
-
 This example sets an image to 40vw and centers it. But this is a bit verbose and too much to coding when we're doing creative writing!
 
 <h3> A better fix: pre-made classes </h3>
@@ -75,12 +61,6 @@ I've defined some premade classes for images that center and size them (dynamica
 ![Alt text](./example.png)(class:'large')
 ```
 
-![Alt text](./example.png)(class:'small')
-
-![Alt text](./example.png)(class:'medium')
-
-![Alt text](./example.png)(class:'large')
-
 <h3> Captions </h3>
 
 I've defined a caption class you can use for your `<p>` tags.
@@ -89,10 +69,6 @@ I've defined a caption class you can use for your `<p>` tags.
 ![Alt text](./example.png)(class:'small')
 <p class="caption">The Caption</p>
 ```
-
-![Alt text](./example.png)(class:'small')
-
-<p class="caption">The Caption</p>
 
 <h3> Define your own classes </h3>
 

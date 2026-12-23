@@ -8,7 +8,6 @@ use super::*;
 #[component]
 pub fn Navbar() -> Element {
     let site = use_context::<Arc<Site>>();
-    let easy = site.config.easy_abc_enabled;
     rsx! {
         nav {
             id: "navbar-desktop",
@@ -18,21 +17,11 @@ pub fn Navbar() -> Element {
             Icon { class: "nav-arrow", shape: IconShape::NavArrow }
             ul { class: "grid h-full w-full grid-rows-[repeat(20,_minmax(0,_1fr))] items-center justify-around",
                 li { class: "nav-item row-start-2 row-end-4",
-                    NavLink { to: Route::PostList(Collection::Blog), "Blog" }
+                    NavLink { to: Route::PostList, "Blog" }
                     span { class: "nav-sub-text italic", {site.config.site_description.clone()} }
                 }
                 li { class: "nav-item row-start-5 row-end-6",
                     NavLink { to: Route::About, "About" }
-                }
-                if easy {
-                    li { class: "nav-item row-start-7 row-end-9",
-                        NavLink { to: Route::EasyAbout, "EasyABC" }
-                        ul { class: "grid h-max grid-rows-3",
-                            li { NavSubLink { to: Route::EasyAbout, "Readme" } }
-                            li { NavSubLink { to: Route::PostList(Collection::Easy), "EasyABC Blog" } }
-                            li { NavSubLink { to: Route::Theme, "ColorFun" } }
-                        }
-                    }
                 }
                 li { class: "nav-item row-start-[12] row-end-[18]", SocialMenu {} }
                 li { class: "nav-item nav-sub-text row-start-[18] row-end-[21] block!", Footer {} }
@@ -51,19 +40,9 @@ pub fn Navbar() -> Element {
                 }
                 li { class: "dropdown z-[999] col-start-3 col-end-4 flex h-full w-full items-center justify-center",
                     ul { class: "dropdown-content nav-content-mobile z-[999]", tabindex: "0",
-                        if easy {
-                            li { class: "mx-2 h-max w-max",
-                                ul { class: "mb-4 grid h-max w-max grid-rows-3 gap-4 text-left",
-                                    li { NavSubLink { to: Route::Theme, "ColorFun" } }
-                                    li { NavSubLink { to: Route::EasyAbout, "Readme" } }
-                                    li { NavSubLink { to: Route::PostList(Collection::Easy), "EasyABC Blog" } }
-                                }
-                                NavLink { to: Route::EasyAbout, "EasyABC" }
-                            }
-                        }
                         li { NavLink { to: Route::About, "About" } }
                         li { class: "mx-6 flex flex-col",
-                            NavLink { to: Route::PostList(Collection::Blog), "Blog" }
+                            NavLink { to: Route::PostList, "Blog" }
                         }
                     }
                     div {
@@ -93,19 +72,5 @@ fn NavLink(to: Route, children: Element) -> Element {
     };
     rsx! {
         a { class: "nav-link", href: to.path(), "aria-current": current, {children} }
-    }
-}
-
-/// Underlined only on its own page.
-#[component]
-fn NavSubLink(to: Route, children: Element) -> Element {
-    let route = use_context::<Route>();
-    rsx! {
-        a {
-            class: "nav-sub-text",
-            href: to.path(),
-            "aria-current": (route == to).then_some("page"),
-            {children}
-        }
     }
 }

@@ -9,6 +9,12 @@ use super::*;
 pub struct Folder;
 
 impl Folder {
+    /// `dx` puts the stylesheet into `public/` next to this program.
+    pub fn built_by_dx() -> Result<PathBuf, ServerErr> {
+        let program = env::current_exe().map_err(ServerErr::file("this program"))?;
+        Ok(program.with_file_name("public"))
+    }
+
     pub fn all_files(folder: &Path) -> Result<Vec<FolderFile>, ServerErr> {
         Self::files(folder, |_, _| true)
     }

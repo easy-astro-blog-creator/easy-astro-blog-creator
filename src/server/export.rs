@@ -8,7 +8,6 @@ use super::*;
 /// The complete static site, ready to be written to `folder`.
 pub struct Export<'a> {
     pub root: &'a SiteRoot,
-    pub client: &'a ClientBuild,
     pub renderer: &'a Renderer,
     pub folder: &'a Path,
 }
@@ -23,11 +22,11 @@ impl Export<'_> {
         for file in Folder::published_files(self.root)? {
             self.copy_file(&file.url_path, &file.source)?;
         }
-        for (url_path, bytes) in self.client.files()? {
-            self.write_file(&url_path, &bytes)?;
-        }
+        let stylesheet = STYLESHEET.to_string();
+        let source = Folder::built_by_dx()?.join(stylesheet.trim_start_matches('/'));
+        self.copy_file(&stylesheet, &source)?;
         self.write_file(
-            &self.renderer.assets.theme_css,
+            &self.renderer.theme_css_path,
             self.renderer.theme_css.as_bytes(),
         )?;
 

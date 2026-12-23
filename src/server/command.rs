@@ -29,11 +29,9 @@ impl Command {
     fn export(folder: &Path) -> Result<(), ServerErr> {
         let root = SiteRoot::find(Path::new("."))?;
         let site = Arc::new(Site::load(&root, &MarkdownRenderer::new())?);
-        let client = ClientBuild::find()?;
         let export = Export {
             root: &root,
-            client: &client,
-            renderer: &Renderer::new(site, &client, None),
+            renderer: &Renderer::new(site, None),
             folder,
         };
         let pages = export.write()?;

@@ -9,24 +9,20 @@ pub struct Renderer {
     pub site: Arc<Site>,
     /// The site's colors. They are a file of their own because they come from the settings.
     pub theme_css: String,
-    pub assets: PageAssets,
+    pub theme_css_path: String,
     /// Set while the author is working on the site.
     changes: Option<Arc<RsxChanges>>,
 }
 
 impl Renderer {
-    pub fn new(site: Arc<Site>, client: &ClientBuild, changes: Option<Arc<RsxChanges>>) -> Self {
+    pub fn new(site: Arc<Site>, changes: Option<Arc<RsxChanges>>) -> Self {
         let theme_css = site.config.theme.to_css();
         let mut hasher = DefaultHasher::new();
         theme_css.hash(&mut hasher);
-        let assets = PageAssets {
-            theme_css: format!("/assets/theme-{:016x}.css", hasher.finish()),
-            theme_lab_script: client.script.clone(),
-        };
         Self {
             site,
             theme_css,
-            assets,
+            theme_css_path: format!("/assets/theme-{:016x}.css", hasher.finish()),
             changes,
         }
     }
@@ -39,7 +35,7 @@ impl Renderer {
         let props = DocumentProps {
             site: self.site.clone(),
             route,
-            assets: self.assets.clone(),
+            theme_css: self.theme_css_path.clone(),
         };
         let mut dom = VirtualDom::new_with_props(Document, props);
         dom.rebuild_in_place();

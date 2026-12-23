@@ -10,8 +10,8 @@
 - Easy no-code, in-browser user experience.
 - Check out a live demo -> [EasyABC Live Demo](https://shelbyjenkins.github.io/)
 
-<img src="public/easy-abc/readme-browser-mockup-light.png#gh-light-mode-only" class="flex dark:hidden" alt="A blog on a phone and on a computer" style="height: auto; width: 90%; margin-right: auto; margin-left: auto; margin-bottom: 2em; border-radius: 0.5rem;">
-<img src="public/easy-abc/readme-browser-mockup-dark.png#gh-dark-mode-only" class="hidden dark:flex" alt="A blog on a phone and on a computer" style="height: auto; width: 90%; margin-right: auto; margin-left: auto; margin-bottom: 2em; border-radius: 0.5rem;">
+<img src="public/easy-abc/readme-browser-mockup-light.png#gh-light-mode-only" alt="A blog on a phone and on a computer" style="height: auto; width: 90%; margin-right: auto; margin-left: auto; margin-bottom: 2em; border-radius: 0.5rem;">
+<img src="public/easy-abc/readme-browser-mockup-dark.png#gh-dark-mode-only" alt="A blog on a phone and on a computer" style="height: auto; width: 90%; margin-right: auto; margin-left: auto; margin-bottom: 2em; border-radius: 0.5rem;">
 
 <h3>Your first post online</h3>
 
@@ -94,8 +94,8 @@ public
 <h4>Working with Markdown</h4>
 
 - Markdown is straightforward and you definitely use it in some form already. For example: Slack and Discord both use flavors of Markdown.
-  - See the [general Markdown guide](https://shelbyjenkins.github.io/easy/blog/markdown-style-guide/).
-  - And also the [EasyABC Markdown specifics guide](https://shelbyjenkins.github.io/easy/blog/easy-a-b-c-markdown-specifics/).
+  - See the [general Markdown guide](docs/markdown-style-guide/markdown-style-guide.md).
+  - And also the [EasyABC Markdown specifics guide](docs/easy-a-b-c-markdown-specifics/easy-a-b-c-markdown-specifics.md).
 
 <h4>Publish</h4>
 
@@ -206,21 +206,21 @@ git --no-pager show HEAD^1:public/easyAbcUserConfig.ts
 
 ### Markdown
 
-- [General Markdown guide](https://shelbyjenkins.github.io/easy/blog/markdown-style-guide/)
-- [EasyABC Markdown specifics guide](https://shelbyjenkins.github.io/easy/blog/easy-a-b-c-markdown-specifics/)
+- [General Markdown guide](docs/markdown-style-guide/markdown-style-guide.md)
+- [EasyABC Markdown specifics guide](docs/easy-a-b-c-markdown-specifics/easy-a-b-c-markdown-specifics.md)
 
 ### Design
 
-- [colorfun, a theme from one color](https://github.com/easy-astro-blog-creator/easy-astro-blog-creator/blob/main/crates/colorfun/README.md) and its [live demo](https://shelbyjenkins.github.io/easy/theme/)
-- [Tailwind Dark Mode: With or Without Javascript](https://shelbyjenkins.github.io/easy/blog/light-dark-modes/)
-- [Astro content collections in external directories with symlinks](https://shelbyjenkins.github.io/easy/blog/non-src-astro-content-collections/), for the Astro version
+- [colorfun, a theme from one color](https://github.com/easy-astro-blog-creator/easy-astro-blog-creator/blob/main/crates/colorfun/README.md)
+- [Tailwind Dark Mode: With or Without Javascript](docs/light-dark-modes/light-dark-modes.md)
+- [Astro content collections in external directories with symlinks](docs/non-src-astro-content-collections/non-src-astro-content-collections.md), for the Astro version
 - TODO: Reading time utility
 - TODO: Automatically adding post modification dates
 - TODO: Automatically generating post descriptions
 
 ### Code
 
-The blog is a [Dioxus](https://dioxuslabs.com) app written in Rust. `cargo blog build` turns every page into plain HTML. Only the theme page loads WebAssembly, because readers can change its colors.
+The blog is a [Dioxus](https://dioxuslabs.com) app written in Rust. `cargo blog build` turns every page into plain HTML.
 
 | Folder                                                                                                                | What is in it                                                                            |
 | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |

@@ -17,13 +17,13 @@ use std::sync::Arc;
 
 use colorfun::{PaletteStep, TonalPalette};
 use dioxus::prelude::*;
-use easy_abc_content::{Collection, ImageAsset, Post, PostDate, PreviewSize, Site, SocialPlatform};
+use easy_abc_content::{ImageAsset, Post, PostDate, PreviewSize, Site, SocialPlatform};
 
 use crate::{STYLESHEET, route::Route};
 
 pub use self::{
     footer::Footer,
-    head::{Head, PageAssets},
+    head::Head,
     icon::{Icon, IconShape},
     image::PostImage,
     navbar::Navbar,

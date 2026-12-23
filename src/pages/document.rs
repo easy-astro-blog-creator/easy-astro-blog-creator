@@ -6,11 +6,11 @@
 use super::*;
 
 #[component]
-pub fn Document(site: Arc<Site>, route: Route, assets: PageAssets) -> Element {
+pub fn Document(site: Arc<Site>, route: Route, theme_css: String) -> Element {
     use_context_provider(|| site);
     use_context_provider(|| route.clone());
     rsx! {
-        Head { assets }
+        Head { theme_css }
         body {
             header {
                 Navbar {}
@@ -23,10 +23,8 @@ pub fn Document(site: Arc<Site>, route: Route, assets: PageAssets) -> Element {
             main {
                 match route {
                     Route::About => rsx! { About {} },
-                    Route::PostList(collection) => rsx! { PostList { collection } },
-                    Route::Post(collection, slug) => rsx! { PostPage { collection, slug } },
-                    Route::EasyAbout | Route::EasyReadMe => rsx! { ReadMe {} },
-                    Route::Theme => rsx! { ThemePage {} },
+                    Route::PostList => rsx! { PostList {} },
+                    Route::Post(slug) => rsx! { PostPage { slug } },
                     Route::NotFound => rsx! { NotFound {} },
                 }
                 div { class: "mt-auto mb-0 md:hidden", Footer {} }

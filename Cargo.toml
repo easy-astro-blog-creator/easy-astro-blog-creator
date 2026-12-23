@@ -15,7 +15,7 @@ easy-abc-content = { path = "crates/content" }
 
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
 clap = { version = "4.6", features = ["derive"] }
-dioxus = { version = "0.7.10", default-features = false, features = ["asset", "hooks", "html", "macro", "signals"] }
+dioxus = { version = "0.7.10", default-features = false, features = ["asset", "hooks", "html", "macro", "signals", "ssr"] }
 dioxus-cli-config = "0.7.10"
 dioxus-devtools = "0.7.10"
 futures-util = { version = "0.3", default-features = false }
@@ -34,7 +34,6 @@ thiserror = "2"
 tokio = { version = "1", features = ["net", "rt-multi-thread", "sync"] }
 toml = "1.2"
 two-face = { version = "0.5", default-features = false, features = ["syntect-default-fancy"] }
-web-sys = { version = "0.3", features = ["Document", "Element", "Window"] }
 webp = { version = "0.3", default-features = false }
 
 [workspace.lints.rust]
@@ -91,18 +90,9 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+axum.workspace = true
 colorfun.workspace = true
 dioxus.workspace = true
-
-# The browser part: only the interactive theme page.
-[target.'cfg(target_family = "wasm")'.dependencies]
-dioxus = { workspace = true, features = ["devtools", "web"] }
-web-sys.workspace = true
-
-# Renders every page, serves them during development and writes the static site.
-[target.'cfg(not(target_family = "wasm"))'.dependencies]
-axum.workspace = true
-dioxus = { workspace = true, features = ["ssr"] }
 dioxus-cli-config.workspace = true
 dioxus-devtools.workspace = true
 easy-abc-content.workspace = true
@@ -111,19 +101,6 @@ rayon.workspace = true
 thiserror.workspace = true
 tokio.workspace = true
 
-# `dx` switches these on, one for each program. They do nothing, because the target decides what is built.
-[features]
-server = []
-web = []
-
 # Image conversion and syntax highlighting are too slow without optimization, even while writing a post.
 [profile.dev.package."*"]
 opt-level = 2
-
-# Keeps the theme page's download small.
-[profile.wasm-release]
-inherits = "release"
-codegen-units = 1
-lto = true
-opt-level = "z"
-panic = "abort"

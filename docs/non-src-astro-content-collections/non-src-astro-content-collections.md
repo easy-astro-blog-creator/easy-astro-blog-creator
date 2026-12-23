@@ -1,9 +1,6 @@
----
-title: 'Astro content collections in external directories with symlinks'
-pubDate: 2024-03-12
-heroImage: './hero.webp'
-heroAlt: 'A hero!'
----
+# Astro content collections in external directories with symlinks
+
+![A hero!](./hero.webp)
 
 _This is about the Astro version of EasyABC. Today EasyABC reads your posts from `public/personal-blog/blog` directly, without a symlink._
 

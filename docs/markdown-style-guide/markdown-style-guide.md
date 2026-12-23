@@ -1,10 +1,6 @@
----
-title: 'Markdown Style Guide'
-description: 'Here is a sample of some basic Markdown syntax that can be used when writing Markdown content in EasyABC.'
-pubDate: 2022-07-01
-heroImage: './hero.jpg'
-heroAlt: 'A hero!'
----
+# Markdown Style Guide
+
+![A hero!](./hero.jpg)
 
 Here is a sample of some basic Markdown syntax that can be used when writing Markdown content in EasyABC.
 

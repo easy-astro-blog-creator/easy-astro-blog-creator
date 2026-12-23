@@ -7,7 +7,6 @@ headshot_path = "cat.png"
 headshot_alt = " "
 default_social_image_path = "/cat.png"
 favicon_path = "cat.png"
-easy_abc_enabled = true
 
 [social_media]
 linkedin = "https://example.com/ann"

@@ -17,8 +17,6 @@ pub enum ServerErr {
     File { path: PathBuf, source: io::Error },
     #[error("cannot serve the blog at http://{address}/: {source}")]
     Serve { address: String, source: io::Error },
-    #[error("{} does not load the theme page's program, build the blog with `cargo blog build`", .0.display())]
-    NoClient(PathBuf),
 }
 
 impl ServerErr {

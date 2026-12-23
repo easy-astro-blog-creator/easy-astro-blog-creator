@@ -12,7 +12,7 @@ Apache License, Version 2.0, which is printed at the end of [`crates/colorfun/NO
 
 All of this was changed: it was rewritten in Rust or adapted to this blog, and only the parts that a blog needs were kept.
 
-- `src/styles/`: the drop-down menus, hints, switches and the carousel are based on
+- `src/styles/`: the drop-down menus, switches and the carousel are based on
   <https://github.com/saadeghi/daisyui>, npm package `daisyui` 4.7.1.
 - `crates/content/src/markdown/punctuation.rs`: <https://github.com/silvenon/remark-smartypants>, npm package
   `remark-smartypants` 2.1.0, and <https://github.com/retextjs/retext-smartypants>, npm package `retext-smartypants`

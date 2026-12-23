@@ -9,7 +9,6 @@
     reason = "`cargo blog` shows this output to the author"
 )]
 
-mod client_build;
 mod command;
 mod dev;
 mod error;
@@ -51,7 +50,6 @@ use rayon::prelude::*;
 use tokio::{net::TcpListener, runtime::Runtime, sync::watch};
 
 use self::{
-    client_build::ClientBuild,
     dev::DevServer,
     error::ServerErr,
     export::Export,
@@ -62,7 +60,6 @@ use self::{
 };
 use crate::{
     STYLESHEET,
-    components::PageAssets,
     pages::{Document, DocumentProps, ProblemPage, ProblemPageProps},
     route::Route,
 };

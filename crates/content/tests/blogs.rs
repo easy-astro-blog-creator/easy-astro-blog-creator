@@ -44,10 +44,6 @@ fn a_complete_blog_is_loaded() -> TestResult {
     assert_ne!(old.color, garden.color);
     assert_ne!(old.color, config.theme.primary);
     assert_eq!(old.modified, None);
-
-    let read_me = &site.easy.ok_or("the README is a page")?.read_me;
-    assert!(read_me.contains("<details open>"), "{read_me}");
-    assert!(read_me.contains(r#"<img src="/cat.png""#), "{read_me}");
     Ok(())
 }
 

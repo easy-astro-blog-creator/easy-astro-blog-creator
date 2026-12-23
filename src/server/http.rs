@@ -53,7 +53,6 @@ impl MediaType {
             "js" => Self("text/javascript; charset=utf-8"),
             "json" => Self("application/json"),
             "txt" | "md" => Self("text/plain; charset=utf-8"),
-            "wasm" => Self("application/wasm"),
             "png" => Self("image/png"),
             "jpg" | "jpeg" => Self("image/jpeg"),
             "gif" => Self("image/gif"),

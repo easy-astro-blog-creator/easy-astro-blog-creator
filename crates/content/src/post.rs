@@ -1,14 +1,12 @@
 //! easy-abc-content - Posts
 //! ========================
 //!
-//! A post with everything that its page and the lists show, and how a collection of them is
-//! loaded.
+//! A post with everything that its page and the lists show, and how all of them are loaded.
 
 use super::*;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Post {
-    pub collection: Collection,
     pub slug: Slug,
     pub title: String,
     pub description: Option<String>,
@@ -28,10 +26,13 @@ pub struct Post {
 }
 
 impl Post {
+    /// The page that lists all posts. Theirs are below it.
+    pub const INDEX_PATH: &str = "/blog/";
+
     /// `/blog/my-first-post/`
     #[must_use]
     pub fn path(&self) -> String {
-        format!("{}{}/", self.collection.index_path(), self.slug)
+        format!("{}{}/", Self::INDEX_PATH, self.slug)
     }
 
     /// The day the post last changed. Lists are sorted by it, newest first.
@@ -59,34 +60,6 @@ impl Post {
     }
 }
 
-/// The two places posts come from.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Collection {
-    /// The owner's posts.
-    Blog,
-    /// Posts that explain the blog creator itself.
-    Easy,
-}
-
-impl Collection {
-    #[must_use]
-    pub fn folder(self, root: &SiteRoot) -> PathBuf {
-        match self {
-            Self::Blog => root.blog_dir(),
-            Self::Easy => root.easy_dir(),
-        }
-    }
-
-    /// `/blog/` or `/easy/blog/`
-    #[must_use]
-    pub const fn index_path(self) -> &'static str {
-        match self {
-            Self::Blog => "/blog/",
-            Self::Easy => "/easy/blog/",
-        }
-    }
-}
-
 /// The large picture at the top of a post.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Hero {
@@ -111,9 +84,9 @@ pub struct PostLoader<'a> {
 }
 
 impl PostLoader<'_> {
-    /// Reads and renders a whole collection, the most recently changed post first.
-    pub fn load_all(self, collection: Collection) -> Result<Vec<Post>, Problems> {
-        let folder = collection.folder(self.root);
+    /// Reads and renders every post, the most recently changed one first.
+    pub fn load_all(self) -> Result<Vec<Post>, Problems> {
+        let folder = self.root.blog_dir();
         let folder_name = self.root.relative(&folder);
         let mut files = PostFile::find_all(&folder)
             .map_err(|err| Problem::new(&folder_name, format!("cannot be read: {err}")))?;
@@ -126,7 +99,7 @@ impl PostLoader<'_> {
 
         let posts: Vec<_> = (files, sources)
             .into_par_iter()
-            .map(|(file, source)| self.load(collection, &file, source))
+            .map(|(file, source)| self.load(&file, source))
             .collect();
         let mut posts = Problems::collect(posts)?;
         posts.sort_by_cached_key(|post| {
@@ -141,12 +114,7 @@ impl PostLoader<'_> {
         Ok(posts)
     }
 
-    fn load(
-        self,
-        collection: Collection,
-        file: &PostFile,
-        source: PostSource,
-    ) -> Result<Post, Problems> {
+    fn load(self, file: &PostFile, source: PostSource) -> Result<Post, Problems> {
         let name = self.root.relative(&file.path);
         let slug = file.slug.clone().ok_or_else(|| {
             let message = "the name needs letters or numbers for the post's address, rename it";
@@ -172,7 +140,6 @@ impl PostLoader<'_> {
         let mut images = content.images;
         images.extend(hero.clone());
         Ok(Post {
-            collection,
             slug,
             title: front.title,
             description: non_blank(front.description),

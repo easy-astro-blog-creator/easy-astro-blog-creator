@@ -184,10 +184,6 @@ nav {
 			font-size: 2.5vb;
 			letter-spacing: 0.222rem;
 		}
-		.nav-sub-text {
-			font-size: 1.77vb;
-			padding-left: 0.55rem;
-		}
 		.nav-arrow {
 			font-size: 6vb;
 			transition: rotate 400ms;
@@ -229,21 +225,13 @@ nav {
 	}
 }
 
-.nav-link,
-.nav-sub-text[aria-current] {
+.nav-link {
 	font-weight: bold;
 }
-:is(.nav-link, .nav-sub-text)[aria-current] {
+.nav-link[aria-current] {
 	text-decoration-line: underline;
 	text-decoration-color: oklch(var(--colors-semantic-primary));
 	text-decoration-thickness: 4px;
-}
-.nav-sub-text[aria-current] {
-	text-decoration-thickness: 2px;
-	text-underline-offset: 1px;
-}
-a.nav-sub-text {
-	font-weight: 500;
 }
 
 /* Links to the owner's profiles */
