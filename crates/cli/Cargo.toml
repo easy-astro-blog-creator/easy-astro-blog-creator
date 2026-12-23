@@ -1,0 +1,20 @@
+[package]
+name = "easy-abc-cli"
+description = "The `cargo blog` command"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "blog"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+easy-abc-content.workspace = true
+clap.workspace = true
+thiserror.workspace = true

@@ -1,0 +1,2 @@
+# Also on Windows, because the setup of the dev container only works with these line endings.
+* text=auto eol=lf

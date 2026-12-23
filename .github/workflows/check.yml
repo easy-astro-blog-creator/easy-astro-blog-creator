@@ -1,0 +1,26 @@
+name: Check changes
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust
+        run: rustup toolchain install
+      - name: Reuse compiled libraries
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-bin: "false"
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- --deny warnings
+      - run: cargo clippy --target wasm32-unknown-unknown --locked -- --deny warnings
+      - run: cargo test --workspace --locked
+      - run: cargo blog check

@@ -1,0 +1,41 @@
+/* The site's stylesheet. `dx` runs Tailwind CSS on this file and writes assets/tailwind.css. */
+@import "tailwindcss" source(none);
+@source "./src/**/*.{rs,md}";
+@source "./public/personal-blog/blog/**/*.md";
+@source "./README.md";
+/* The heading that screen readers find above footnotes. */
+@source inline("sr-only");
+@plugin "@tailwindcss/typography";
+
+/* Names for the colors that are generated from the settings, such as `bg-semantic-primary`. */
+@import "./crates/colorfun/tailwind.css";
+
+@theme {
+	--font-sans: "REM", sans-serif;
+	--breakpoint-*: initial;
+}
+@theme inline {
+	/* The own color of a post, inside an element with the class `post-color`. */
+	--color-post: oklch(var(--post-color));
+}
+/* `sm:` is for phones only, `md:` and `lg:` are for wider screens. */
+@custom-variant sm (@media (width < 768px));
+@custom-variant md (@media (width >= 768px));
+@custom-variant lg (@media (width >= 1281px));
+/* Dark mode follows the button on the page, or the reader's system where scripts are switched off. Paper
+   is always light. */
+@custom-variant dark {
+	@media screen {
+		&:where(.dark, .dark *) {
+			@slot;
+		}
+	}
+	@media screen and (scripting: none) and (prefers-color-scheme: dark) {
+		@slot;
+	}
+}
+
+@import "./src/styles/base.css";
+@import "./src/styles/widgets.css";
+@import "./src/styles/navigation.css";
+@import "./src/styles/post.css";

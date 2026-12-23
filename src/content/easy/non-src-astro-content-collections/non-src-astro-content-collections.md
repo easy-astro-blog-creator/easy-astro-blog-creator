@@ -5,7 +5,9 @@ heroImage: './hero.webp'
 heroAlt: 'A hero!'
 ---
 
-EasyABC is a no-code blog template. Asking people to browser the `src` dir is contrary to this goal.
+_This is about the Astro version of EasyABC. Today EasyABC reads your posts from `public/personal-blog/blog` directly, without a symlink._
+
+EasyABC is a no-code blog template. Asking people to browse the `src` dir is contrary to this goal.
 
 However, Astro requires content collections to live in the `src/content` dir.
 

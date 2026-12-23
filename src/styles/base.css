@@ -1,0 +1,87 @@
+/* Get fonts from https://fonts.google.com, put them in public/fonts and add them here. */
+@font-face {
+	font-family: "REM";
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("/fonts/REM-VariableFont_wght.ttf") format("truetype");
+}
+@font-face {
+	font-family: "REM";
+	font-style: italic;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("/fonts/REM-Italic-VariableFont_wght.ttf") format("truetype");
+}
+
+:root {
+	--linear-gradient-y: linear-gradient(
+		0deg,
+		oklch(var(--colors-primary-400)) 0%,
+		oklch(var(--colors-secondary-400)) 50%,
+		oklch(var(--colors-tertiary-400)) 100%
+	);
+	--linear-gradient-x: linear-gradient(
+		90deg,
+		oklch(var(--colors-primary-400)) 0%,
+		oklch(var(--colors-secondary-400)) 50%,
+		oklch(var(--colors-tertiary-400)) 100%
+	);
+}
+
+@layer base {
+	* {
+		min-width: 0;
+	}
+	html {
+		font-size: 16px;
+		height: 100%;
+		color-scheme: light;
+		@variant dark {
+			color-scheme: dark;
+		}
+	}
+	body {
+		background-color: oklch(var(--colors-semantic-background));
+		color: oklch(var(--colors-semantic-on-background));
+		transition:
+			background-color 222ms,
+			color 222ms;
+		height: 100%;
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+	}
+	main {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		min-height: 100%;
+		align-items: center;
+		flex: 1 0 auto;
+		padding: calc(4svh + env(safe-area-inset-top)) 2vw calc(4svh + env(safe-area-inset-bottom));
+	}
+	article {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+		padding: 2vh 2vw;
+		overflow-wrap: break-word;
+	}
+	@media (width < 768px) {
+		main {
+			padding: calc(4svh + env(safe-area-inset-top)) 3vw calc(11svh + env(safe-area-inset-bottom));
+		}
+		article {
+			padding-inline: 3vw;
+		}
+	}
+	a {
+		letter-spacing: 0.023rem;
+	}
+	button:not(:disabled),
+	[role="button"] {
+		cursor: pointer;
+	}
+}

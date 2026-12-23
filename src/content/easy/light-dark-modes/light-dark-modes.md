@@ -112,6 +112,23 @@ An example of a theme toggle script.
 </script>
 ```
 
+<h3>With Tailwind 4</h3>
+
+Since version 4 Tailwind is configured in your main css file, and it takes no plugin and no `@apply` anymore. This is what EasyABC uses today:
+
+```css
+@custom-variant dark {
+	@media screen {
+		&:where(.dark, .dark *) {
+			@slot;
+		}
+	}
+	@media screen and (scripting: none) and (prefers-color-scheme: dark) {
+		@slot;
+	}
+}
+```
+
 Bonus:
 
 You can also disable your theme toggle component using the scripting media query!

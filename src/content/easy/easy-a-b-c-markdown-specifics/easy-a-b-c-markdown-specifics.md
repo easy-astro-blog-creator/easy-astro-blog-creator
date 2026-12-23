@@ -6,7 +6,7 @@ heroImage: './hero.jpg'
 heroAlt: 'A hero!'
 ---
 
-This is a guide for specific markdown syntax used in EasyABC. It is in addition to the [general markdown guide.](/easy/blog/markdown-style-guide)
+This is a guide for specific markdown syntax used in EasyABC. It is in addition to the [general markdown guide.](/easy/blog/markdown-style-guide/)
 
 <h3> TL;DR </h3>
 
@@ -22,12 +22,12 @@ Add captions to images by adding the `caption` class to a tag like:
 
 ```sh
 ![Alt text](./example.png)(class:'medium')
-<p class="caption">The Caption</p3>
+<p class="caption">The Caption</p>
 ```
 
 <h3> Why this exists </h3>
 
-Markdown (and the Astro rendering engine) natively supports adding images with the syntax:
+Markdown natively supports adding images with the syntax:
 
 ```sh
 ![Alt text](./example.png)
@@ -35,11 +35,11 @@ Markdown (and the Astro rendering engine) natively supports adding images with t
 
 ![The example renders too small and not centered!](./example.png)
 
-However, it does not provide away to style the image at all. This means the image will be at their original resolution, so you may end up with images that are larger or smaller than desired. Additionally, they will be be not be centered. _The example renders too small and not centered on desktop._
+However, it does not provide a way to style the image at all. This means the image will be at their original resolution, so you may end up with images that are larger or smaller than desired. Additionally, they will not be centered. _The example renders too small and not centered on desktop._
 
 <h3> A quick fix </h3>
 
-Astro supports Remark plugins, and with the [remark-imgattr](https://github.com/OliverSpeir/remark-imgattr) plugin we can inline styles for image!
+EasyABC understands the syntax of the [remark-imgattr](https://github.com/OliverSpeir/remark-imgattr) plugin, so we can inline styles for images!
 
 ```sh
 ![Alt text](./example.png)(
@@ -96,7 +96,7 @@ I've defined a caption class you can use for your `<p>` tags.
 
 <h3> Define your own classes </h3>
 
-If you'd like to edit the pre-made classes or add your own open `src/styles/blog.css`, and add your changes!
+If you'd like to edit the pre-made classes or add your own open `src/styles/post.css`, and add your changes!
 
 <hr>
 

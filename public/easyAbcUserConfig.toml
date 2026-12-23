@@ -1,0 +1,63 @@
+# The settings of your blog. Change what is between the quotes, or true to false, then save.
+# Everything after a # is an explanation. A # in front of a setting switches it off.
+
+# General site info
+full_name = "shelby jenkins"
+first_name = "shelby"
+
+# GitHub Pages configuration. Your blog will be at https://<github_username>.github.io
+github_username = "shelbyjenkins"
+
+# A hex color value. This is used to set the primary color of the site.
+# Check out https://shelbyjenkins.github.io/easy/theme/ for a live demo.
+primary_color = "#40a1e6" # Curious Blue
+# How the other colors are chosen: neutral, vibrant, complementary, triadic or analogous
+theme_variant = "complementary"
+
+# About me config
+# A photo of you. It will be displayed in the about me section of the blog.
+# The paths of all images start in the folder "public".
+headshot_path = "personal-blog/images/headshot.png"
+headshot_alt = "A photo of Shelby Jenkins"
+# Limited to three lines. Either one long line that breaks automatically or separate lines.
+about_me = """
+Professional GTDer,
+Amateur software developer,
+Dreamer of big things
+"""
+
+# The default social image is what is used to generate the preview cards for Twitter, Facebook, etc.
+# This is used in case your blog post does not include a hero image.
+# If not provided it defaults to the EasyABC logo.
+default_social_image_path = "personal-blog/images/defaultSocialImage.png"
+
+favicon_path = "personal-blog/favicon.png"
+# See https://www.w3.org/2005/10/howto-favicon
+# image/svg+xml or image/png
+favicon_type = "image/png"
+
+# Build and deploy with the EasyABC section of the site included. Disable for personal blogs.
+easy_abc_enabled = true
+
+# Feel free to edit the following, but it's optional.
+# The blog's title and description are made from your name unless you write your own here.
+# site_title = "Shelby's Blog"
+# site_description = "The personal blog of Shelby Jenkins."
+
+# Social media links - leave blank if you don't want to display a link
+# A username or the address of your profile page both work.
+# This part has to stay at the end of the file.
+[social_media]
+linkedin = "jshelbyj"
+twitter = "j_shelby_j"
+youtube = ""
+facebook = ""
+instagram = "https://www.instagram.com/johnshelbyjenkins/"
+snapchat = ""
+mastodon = "" # With its server, like @name@mastodon.social
+discord = "274377022287904769" # This is actually the user's ID, not their username
+discord_server_invite = "" # Will look like https://discord.gg/<invite code>
+twitch = ""
+telegram = "j_shelby_j"
+whatsapp = "" # This is the user's phone number, not their username https://faq.whatsapp.com/5913398998672934
+linktree = ""

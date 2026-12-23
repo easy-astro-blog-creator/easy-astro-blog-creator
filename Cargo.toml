@@ -1,0 +1,129 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+repository = "https://github.com/easy-astro-blog-creator/easy-astro-blog-creator"
+publish = false
+
+[workspace.dependencies]
+colorfun = { path = "crates/colorfun" }
+easy-abc-content = { path = "crates/content" }
+
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+clap = { version = "4.6", features = ["derive"] }
+dioxus = { version = "0.7.10", default-features = false, features = ["asset", "hooks", "html", "macro", "signals"] }
+dioxus-cli-config = "0.7.10"
+dioxus-devtools = "0.7.10"
+futures-util = { version = "0.3", default-features = false }
+image = { version = "0.25", default-features = false, features = ["bmp", "gif", "jpeg", "png", "webp"] }
+jiff = "1"
+libm = "0.2"
+markdown = "1.0"
+moxcms = "0.8"
+rayon = "1.12"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde-saphyr = "3.1"
+sha2 = "0.11"
+syntect = { version = "5.3", default-features = false, features = ["default-fancy"] }
+thiserror = "2"
+tokio = { version = "1", features = ["net", "rt-multi-thread", "sync"] }
+toml = "1.2"
+two-face = { version = "0.5", default-features = false, features = ["syntect-default-fancy"] }
+web-sys = { version = "0.3", features = ["Document", "Element", "Window"] }
+webp = { version = "0.3", default-features = false }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+
+# Accepted by decision, the error enums carry the meaning.
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+wildcard_imports = "allow"
+
+# Review gates: a malformed post must become an error message, never a panic.
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+panic_in_result_fn = "warn"
+indexing_slicing = "warn"
+string_slice = "warn"
+unchecked_time_subtraction = "warn"
+unreachable = "warn"
+unimplemented = "warn"
+todo = "warn"
+exit = "warn"
+arithmetic_side_effects = "warn"
+as_conversions = "warn"
+dbg_macro = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+should_panic_without_expect = "warn"
+
+# Keeps exceptions and API hazards visible.
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+fallible_impl_from = "warn"
+wildcard_enum_match_arm = "warn"
+unneeded_field_pattern = "warn"
+fn_params_excessive_bools = "warn"
+must_use_candidate = "warn"
+
+[package]
+name = "easy-abc"
+description = "Create and host a blog for free with GitHub Pages, written in Rust with Dioxus"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+colorfun.workspace = true
+dioxus.workspace = true
+
+# The browser part: only the interactive theme page.
+[target.'cfg(target_family = "wasm")'.dependencies]
+dioxus = { workspace = true, features = ["devtools", "web"] }
+web-sys.workspace = true
+
+# Renders every page, serves them during development and writes the static site.
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+axum.workspace = true
+dioxus = { workspace = true, features = ["ssr"] }
+dioxus-cli-config.workspace = true
+dioxus-devtools.workspace = true
+easy-abc-content.workspace = true
+futures-util.workspace = true
+rayon.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+
+# `dx` switches these on, one for each program. They do nothing, because the target decides what is built.
+[features]
+server = []
+web = []
+
+# Image conversion and syntax highlighting are too slow without optimization, even while writing a post.
+[profile.dev.package."*"]
+opt-level = 2
+
+# Keeps the theme page's download small.
+[profile.wasm-release]
+inherits = "release"
+codegen-units = 1
+lto = true
+opt-level = "z"
+panic = "abort"
