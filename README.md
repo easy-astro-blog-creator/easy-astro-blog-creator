@@ -228,7 +228,7 @@ The blog is a [Dioxus](https://dioxuslabs.com) app written in Rust. `cargo blog 
 | [`crates/content`](https://github.com/easy-astro-blog-creator/easy-astro-blog-creator/tree/main/crates/content)       | Reads the settings and posts, converts Markdown and pictures, makes the feed and sitemap |
 | [`crates/colorfun`](https://github.com/easy-astro-blog-creator/easy-astro-blog-creator/tree/main/crates/colorfun)     | Makes a light and a dark theme from one color, also for other projects                   |
 | [`crates/cli`](https://github.com/easy-astro-blog-creator/easy-astro-blog-creator/tree/main/crates/cli)               | The `cargo blog` commands                                                                |
-| [`integrations`](https://github.com/easy-astro-blog-creator/easy-astro-blog-creator/blob/main/integrations/DESIGN.md) | How Google Docs, Notion and other writing tools will publish to the blog                 |
+| [`integrations`](https://github.com/easy-astro-blog-creator/easy-astro-blog-creator/blob/main/integrations/DESIGN.md) | How editors, Notion, Google Docs and other tools could publish to the blog               |
 
 `cargo test --workspace` runs the tests.
 

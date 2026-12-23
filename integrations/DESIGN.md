@@ -1,6 +1,16 @@
 # Integrations with writing tools
 
-An integration publishes posts on the blog from another writing tool, such as Google Docs or Notion.
+An integration publishes posts on the blog from another writing tool, such as an editor in the browser, Notion or
+Google Docs. No integration is built yet.
+
+## Order
+
+1. Try a ready-made editor that works on top of a GitHub repository, such as Pages CMS or Sveltia CMS.
+2. Build an editor of our own, but only if the ready-made ones fall short.
+3. Notion.
+4. Google Docs. It has the hardest setup for authors, and nothing else depends on it.
+
+Pasting into an editor could make the last two unnecessary.
 
 ## How an integration works
 
@@ -10,9 +20,10 @@ An integration saves the same files in the blog's repository that an author woul
 The blog does not know where a post comes from. Its code and settings contain nothing for an integration, so each one
 can be added, changed and removed on its own. Each integration has a folder of its own here, such as `google-docs`.
 
-The writing tool converts its documents to Markdown itself. The integration corrects the result and adds what is
-missing. It does not contain a converter: that takes thousands of lines, has to guess what the tool already knows
-about its document, and breaks when the tool changes. A tool without a Markdown export needs a new decision.
+An editor writes Markdown directly. Any other writing tool converts its documents to Markdown itself, and the
+integration corrects the result and adds what is missing. It does not contain a converter: that takes thousands of
+lines, has to guess what the tool already knows about its document, and breaks when the tool changes. A tool without a
+Markdown export needs a new decision.
 
 ## Rules for every integration
 
@@ -32,7 +43,43 @@ about its document, and breaks when the tool changes. A tool without a Markdown 
   version.
 - The author sees in the writing tool whether the post is online. If the deployment fails, the blog stays as it was.
 
+## Editor in the browser
+
+The author opens a web page, connects GitHub once, and writes, changes and publishes posts there. Nothing has to be
+installed. Text from Google Docs, Notion or Word is pasted. From then on the post is edited in the editor, not in the
+document that it came from.
+
+A ready-made editor has to pass these checks on a copy of a blog:
+
+- It finds the posts, each in a folder of its own with its pictures, and saves new ones the same way.
+- It keeps every setting at the top of a post, also those that it does not know.
+- It does not change Markdown that the author has not touched, such as `(class:'small')` behind a picture and HTML tags.
+- Pasted text keeps its headings, links, bold, italics and lists. What happens to pasted pictures?
+- It asks for access to the blog's repository only, and works on a phone.
+
+An editor of our own would be a web page around an existing open-source editor for formatted text. Writing such an
+editor ourselves, in Rust or not, is by far the most work and gains nothing for the blog. Without a server, authors
+probably have to paste an access token once, because a button to sign in with GitHub needs a small server.
+
 ## Google Docs
+
+This comes last, because there is no good way to install it yet.
+
+### Ways to install it
+
+| Way                                | Why not now                                                                         |
+| ---------------------------------- | ----------------------------------------------------------------------------------- |
+| Template document with the script  | Every copy has a script of its own, so authors approve and connect it for each post |
+| Own copy of the script             | Many steps, probably a warning from Google, and no automatic updates                |
+| Installer that creates the script  | Authors first switch on a developer setting, and the installer may need a review    |
+| Google Workspace Marketplace       | One click, but needs Google's review, a website, a privacy policy and terms         |
+| Browser extension                  | One click, but needs a review by each browser's store and only works on computers   |
+| Blog fetches a document by itself  | Everybody with the link can read the document, and there is no button next to it    |
+
+Reconsider this when an editor turns out not to be enough, or when Google makes installing easier. The rest of this
+section describes the add-on, which all ways apart from the last two share.
+
+### The add-on
 
 An add-on written in Apps Script shows a **Publish** button next to the document. It runs in the author's own Google
 account and has an access token for the blog's repository. No other service is involved.
@@ -72,11 +119,9 @@ Notion also returns a page as Markdown. The integration differs from the one for
 
 ## Other tools
 
-An editor that saves Markdown files needs no integration. It can open the folder with the posts directly.
+A program that saves Markdown files needs no integration. It can open the folder with the posts directly.
 
 ## Planning
-
-No integration is built yet. Google Docs comes first, Notion and others can follow.
 
 ### What to do for Google Docs
 
@@ -84,10 +129,11 @@ No integration is built yet. Google Docs comes first, Notion and others can foll
   cropped picture, a picture with text beside it, a footnote, an equation, a drawing, a comment and a suggestion. Save
   its Markdown and what the Docs API says about it. This only works in the Google account that owns the document.
 - Answer the research questions below with the test document.
+- Choose how authors install it.
 - Write the add-on: connect it to the repository, publish, update and take a post offline.
 - Write the setup guide, and link it from the main README and the template for posts.
 
-### Decisions to make
+### Decisions to make for Google Docs
 
 - Picture sizes: the exact width from the document, or the nearest of the classes `small`, `medium` and `large`.
 - Text beside a picture: how this looks on the blog, especially on phones. There is no class for it yet.
