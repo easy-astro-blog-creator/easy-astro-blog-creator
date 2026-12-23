@@ -299,6 +299,10 @@ a.nav-sub-text {
 		width: 4vb;
 		height: 4vb;
 	}
+	/* The closed bar is 1vw narrower than its items here. */
+	.social-face {
+		translate: -0.5vw;
+	}
 }
 @media (width < 768px) {
 	#navbar-mobile .social-links {

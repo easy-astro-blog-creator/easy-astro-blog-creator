@@ -52,7 +52,7 @@ fn PostListItem(post: Post) -> Element {
         li {
             class: "post-color group/item relative flex h-[11rem] w-full flex-col md:h-[12.5rem]",
             style: PostColor::style(&post),
-            div { class: "absolute top-1 bottom-5 -left-2 w-1 rounded-full bg-post md:-left-5" }
+            div { class: "absolute top-1 bottom-5 -left-2 w-px bg-post md:-left-5" }
             a {
                 class: "group flex h-full items-center justify-between hover:no-underline md:min-w-full",
                 href: post.path(),

@@ -41,7 +41,7 @@ pub fn PostPage(collection: Collection, slug: Slug) -> Element {
                         div { class: "italic", "Updated on ", PostDay { date: modified } }
                     }
                 }
-                hr { class: "mt-4 mb-8 w-full rounded-full border-2 border-post md:w-[66%]" }
+                hr { class: "mt-4 mb-8 w-full border-post md:w-[66%]" }
             }
             div {
                 id: "article-text",
