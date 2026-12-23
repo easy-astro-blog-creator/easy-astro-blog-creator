@@ -3,13 +3,16 @@ title: 'Template for creating new posts'
 # Optional description: If provided the description field will be used for previews. If not provided, the first 3-4 lines from the post will be used as a description.
 description: 'This post is used to generate new posts. It also contains instructions for adding posts. '
 
-# Published date is required and in the format of ISO-8601: `yyyy-mm-dd`. For more info see https://docs.astro.build/en/guides/content-collections/#working-with-dates-in-the-frontmatter
+# Published date is required and in the format of ISO-8601: `yyyy-mm-dd`.
 pubDate: 2023-01-01
 # Optionally specify an update date. If not provided, one will be generated from the git history. Only if the post has been changed since the day published.
+# Use the published date to show no update date at all.
 modifiedDate: 2023-01-01
 heroImage: './hero.png'
 # Optional
 heroAlt: 'Describe the image for screen readers.'
+# Optionally choose the color that marks the post. If not provided, it looks as different as possible from those of all older posts.
+# color: '#d93c1f'
 ---
 
 This post is used to generate new posts. It also contains instructions for adding posts.
@@ -25,7 +28,9 @@ New posts can be added in two ways:
 - Adding a directory with a markdown file inside it into the `public/personal-blog/blog` directory.
   - The new directory name must match the markdown file within it. For example `public/personal-blog/blog/your-post` must contain `public/personal-blog/blog/your-post/your-post.md`
 
-I prefer adding a new directory as it makes it easy to organize - especially when it comes to images. This way you you can have `heroImage.png` in every folder rather than having a bunch of loose images in the `public/personal-blog/blog` folder.
+  - `cargo blog new "Your post"` in the terminal does this for you.
+
+I prefer adding a new directory as it makes it easy to organize - especially when it comes to images. This way you can have `heroImage.png` in every folder rather than having a bunch of loose images in the `public/personal-blog/blog` folder.
 
 ## Adding post meta-data
 
@@ -47,7 +52,7 @@ This section is not included in the published blog, but is used to generate deta
 
 ### Hero image
 
-The hero image is used for the hero image at the top of the blog on and social media previews of the post.
+The hero image is used at the top of the post and in social media previews of the post.
 
 You can add it by setting `heroImage:` line in the post metadata to the file you've dragged and dropped into the folder.
 
@@ -67,10 +72,10 @@ You can adjust the size and even add captions like:
 <p class="caption">The Caption</p>
 ```
 
-See [this post for more information about images](https://shelbyjenkins.github.io/easy/blog/easy-a-b-c-markdown-specifics/).
+See [this guide for more information about images](https://github.com/easy-astro-blog-creator/easy-astro-blog-creator/blob/main/docs/easy-a-b-c-markdown-specifics/easy-a-b-c-markdown-specifics.md).
 
 ## Removing Posts
 
-You can remove anything from your blog by rename it so that the file or directory starts with an underscore.
+You can remove anything from your blog by renaming it so that the file or directory starts with an underscore.
 
 For example to remove the template simply rename the folder `public/personal-blog/blog/_template`

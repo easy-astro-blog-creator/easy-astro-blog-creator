@@ -1,39 +1,68 @@
 name: Deploy to GitHub Pages
 
 on:
-  # Trigger the workflow every time you push to the `main` branch
-  # Using a different branch name? Replace `main` with your branch’s name
+  # Every push to the `main` branch updates the site.
+  # Using a different branch name? Replace `main` with your branch's name.
   push:
-    branches: [ main ]
-  # Allows you to run this workflow manually from the Actions tab on GitHub.
+    branches: [main]
+  # Allows you to run this workflow from the Actions tab on GitHub.
   workflow_dispatch:
 
-# Allow this job to clone the repo and create a page deployment
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
+
+# One at a time. A newer run replaces one that waits, because it builds the newest version anyway.
+concurrency:
+  group: pages
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    env:
+      CARGO_TERM_COLOR: always
+      # Turns off the usage statistics of dx.
+      TELEMETRY: "false"
     steps:
-      - name: Checkout your repository using git
-        uses: actions/checkout@v3
-      - name: Install, build, and upload your site
-        uses: withastro/action@v1
-        # with:
-        #   path: . # The root location of your Astro project inside the repository. (optional)
-          # node-version: 18 # The specific version of Node that should be used to build your site. Defaults to 18. (optional)
-          # package-manager: pnpm@latest # The Node package manager that should be used to install dependencies and build your site. Automatically detected based on your lockfile. (optional)
+      - name: Get the newest version of the blog
+        uses: actions/checkout@v7
+        with:
+          # The branch and not the commit that started this run, so an older version never replaces a newer one.
+          ref: ${{ github.ref }}
+          # "Updated on" dates come from the history.
+          fetch-depth: 0
+      - name: Install Rust
+        run: rustup toolchain install
+      - name: Install dx
+        run: sh .devcontainer/install-dx.sh
+      - name: Reuse compiled libraries
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-bin: "false"
+      - name: Reuse the tools that dx downloads
+        uses: actions/cache@v6
+        with:
+          path: ~/.local/share/.dx/tools
+          key: dx-tools-${{ runner.arch }}-${{ hashFiles('.devcontainer/install-dx.sh', 'Cargo.lock') }}
+      - name: Build the site
+        run: cargo blog build
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+          # Such as `.well-known`. Hidden posts are not in `dist`.
+          include-hidden-files: true
 
   deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v1
+        uses: actions/deploy-pages@v5

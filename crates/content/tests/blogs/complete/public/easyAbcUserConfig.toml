@@ -1,0 +1,15 @@
+full_name = "ann gardener"
+first_name = "ann"
+github_username = "Ann-1"
+primary_color = "#40a1e6"
+theme_variant = "vibrant"
+headshot_path = "cat.png"
+headshot_alt = " "
+default_social_image_path = "/cat.png"
+favicon_path = "cat.png"
+
+[social_media]
+linkedin = "https://example.com/ann"
+youtube = ""
+mastodon = "@ann@fosstodon.org"
+whatsapp = "+49 (151) 234/567-89"

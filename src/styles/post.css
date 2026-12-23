@@ -1,0 +1,110 @@
+#article-text {
+	width: clamp(45ch, 70ch, 70%);
+	@media (width < 768px) {
+		width: 100%;
+	}
+	/* Wide tables can be swiped where there is no mouse. */
+	@media (width < 768px), (hover: none) {
+		overflow-x: auto;
+	}
+	@media print {
+		overflow: visible;
+	}
+	@media (width >= 1281px) {
+		width: clamp(45ch, 80ch, 67%);
+	}
+}
+
+.post-list a {
+	color: oklch(var(--colors-semantic-on-background));
+}
+
+/* Inside this, everything that has the theme's first color gets the post's own color. */
+.post-color {
+	--colors-semantic-primary: var(--post-color-light);
+	@variant dark {
+		--colors-semantic-primary: var(--post-color-dark);
+	}
+}
+
+article a {
+	&:link {
+		color: oklch(var(--colors-semantic-primary));
+	}
+	&:visited {
+		color: oklch(var(--colors-semantic-secondary));
+	}
+	/* The color of a post can be the same as the theme's second color. */
+	:where(.post-color) &:visited {
+		color: color-mix(
+			in oklab,
+			oklch(var(--colors-semantic-primary)) 60%,
+			oklch(var(--colors-semantic-on-background))
+		);
+	}
+	&:active {
+		color: oklch(var(--colors-semantic-tertiary));
+	}
+	&:active,
+	&:hover,
+	&:focus {
+		text-decoration: underline;
+	}
+}
+
+/* Settings for pictures: ![A cat](./cat.png)(class:'small') */
+.small,
+.medium,
+.large {
+	display: flex;
+	margin: 2em auto;
+}
+.small {
+	width: 22vw;
+}
+.medium {
+	width: 36vw;
+}
+.large {
+	width: 55vw;
+}
+@media (max-width: 720px) {
+	.small {
+		width: 33vw;
+	}
+	.medium {
+		width: 57vw;
+	}
+	.large {
+		width: 100vw;
+	}
+}
+
+/* Columns that a post aligns: |:---:| and |---:| */
+.prose :where(th, td) {
+	&[align="center"] {
+		text-align: center;
+	}
+	&[align="right"] {
+		text-align: right;
+	}
+}
+
+/* Browsers leave out backgrounds on paper, but the light letters of code need theirs. */
+.prose pre {
+	print-color-adjust: exact;
+}
+
+/* The boxes of a checklist take the place of the bullets: - [x] Done */
+li:has(> input, > p > input) {
+	list-style: none;
+	input {
+		margin-inline: -1.3em 0.3em;
+	}
+}
+
+/* <p class="caption">Text below a picture</p> */
+.caption {
+	text-align: center;
+	font-size: 0.77rem;
+}

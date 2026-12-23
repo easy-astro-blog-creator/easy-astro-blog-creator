@@ -1,0 +1,15 @@
+[package]
+name = "colorfun"
+description = "Generates light and dark themes from one color and picks random colors that are easy to tell apart"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+libm.workspace = true
+thiserror.workspace = true

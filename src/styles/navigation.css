@@ -1,0 +1,403 @@
+/* Above formulas and other parts of posts that have a layer of their own. */
+nav {
+	z-index: 1;
+}
+
+/* Wide screens: a bar at the left edge that opens under the mouse, or when a link is reached with the
+   keyboard. */
+@media (width >= 768px) {
+	#navbar-desktop {
+		--nav-width: 5svw;
+		--nav-item-padding: calc((5vw - 1rem) / 2);
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: var(--nav-width);
+		height: 100%;
+		border-radius: 0 1rem 1rem 0;
+		background-color: oklch(var(--colors-semantic-surface-variant) / 0.78);
+		transition:
+			color 222ms,
+			background-color 222ms,
+			width 500ms;
+		&::before {
+			transform: translate3d(-2px, 0px, 0);
+		}
+
+		.nav-item {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			justify-content: space-evenly;
+			width: 5vw;
+			height: 100%;
+			padding-inline: var(--nav-item-padding);
+		}
+		.nav-link {
+			font-size: 1rem;
+			letter-spacing: 0.222rem;
+			opacity: 0;
+		}
+		.nav-sub-text {
+			font-size: 0.77rem;
+			max-width: 16vw;
+			padding-left: calc((4vw - 2ch) / 2);
+			color: oklch(var(--colors-semantic-on-surface-variant) / 0.96);
+			opacity: 0;
+		}
+		.nav-arrow {
+			position: absolute;
+			top: calc((5vb - 3vb) / 2);
+			left: calc((5vw - 5vb) / 2);
+			font-size: 5vb;
+			rotate: 180deg;
+			color: oklch(var(--colors-neutral-variant-400));
+			transition:
+				rotate 400ms,
+				left 500ms,
+				color 300ms;
+		}
+		.navbar-fun-line {
+			position: absolute;
+			top: calc(5vb / 2 + 5px);
+			left: calc((5vw - 4vb) / 2 + 4vb / 2 - 5px);
+			width: 1px;
+			height: 100%;
+			border-left: 9px solid;
+			border-image: linear-gradient(
+					0deg,
+					oklch(var(--colors-primary-400)) 0%,
+					oklch(var(--colors-secondary-400)) 30%,
+					oklch(var(--colors-tertiary-400)) 60%,
+					oklch(var(--colors-primary-400) / 0.3) 90%
+				)
+				1;
+			opacity: 0.11;
+			filter: blur(14px) saturate(100%);
+			transition:
+				top 444ms 0s ease-out,
+				filter 1s 50ms ease-in-out,
+				opacity 5s 250ms ease-in-out;
+		}
+
+		&:is(:hover, :has(:focus-visible)) {
+			width: 16vw;
+			transition:
+				color 222ms,
+				background-color 222ms,
+				width 150ms;
+			.nav-item {
+				width: 16vw;
+			}
+			.nav-link,
+			.nav-sub-text {
+				opacity: 1;
+				transition: opacity 400ms;
+			}
+			a:not(.footer a, .social-links a):hover {
+				color: oklch(var(--colors-semantic-secondary));
+			}
+			.nav-arrow {
+				left: calc((28vw - 4vb) / 2);
+				rotate: 270deg;
+				transition:
+					rotate 300ms,
+					left 200ms,
+					color 300ms;
+				@apply text-neutral-variant-700 dark:text-neutral-variant-200;
+			}
+			.navbar-fun-line {
+				top: 100vb;
+				opacity: 1;
+				filter: blur(4px) saturate(200%);
+				transition: 0ms;
+			}
+		}
+	}
+}
+@media (width >= 1281px) {
+	#navbar-desktop {
+		--nav-width: 4svw;
+		--nav-item-padding: calc((5vw - 1.5rem) / 2);
+		.nav-link {
+			font-size: 1.5rem;
+		}
+		.nav-arrow {
+			left: calc((4vw - 5vb) / 2);
+		}
+	}
+}
+/* The first touch only opens the bar. The links that it hits are not visible yet. */
+@media (width >= 768px) and (hover: none) {
+	#navbar-desktop:hover a {
+		animation: untouchable 300ms;
+	}
+}
+@keyframes untouchable {
+	from,
+	to {
+		pointer-events: none;
+	}
+}
+
+/* Phones: a bar at the bottom whose buttons open small menus. */
+@media (width < 768px) {
+	#navbar-mobile {
+		background-color: oklch(var(--colors-semantic-outline-variant) / 0.8);
+		padding-bottom: env(safe-area-inset-bottom);
+		transition:
+			color 222ms,
+			background-color 222ms;
+
+		.mobile-navbar-icon {
+			color: oklch(var(--colors-semantic-on-background) / 0.75);
+			font-size: 4vb;
+			transition: color 300ms;
+			&:is(:focus-within, :active) :is(.nav-arrow, .social-face, .share-button) {
+				color: oklch(var(--colors-semantic-on-background) / 0.9);
+			}
+		}
+		.nav-content-mobile,
+		.social-links {
+			bottom: 11svh;
+			width: max-content;
+			padding: 0.55rem;
+			border: 2px dotted transparent;
+			background:
+				linear-gradient(
+						oklch(var(--colors-semantic-outline-variant) / 0.88),
+						oklch(var(--colors-semantic-outline-variant) / 0.88)
+					)
+					padding-box,
+				var(--linear-gradient-x) border-box;
+		}
+		.nav-content-mobile {
+			right: 3svw;
+			max-width: 94svw;
+			gap: 11svw;
+			display: flex;
+			align-items: flex-end;
+			justify-content: center;
+			border-radius: 1rem;
+		}
+		.nav-link {
+			font-size: 2.5vb;
+			letter-spacing: 0.222rem;
+		}
+		.nav-arrow {
+			font-size: 6vb;
+			transition: rotate 400ms;
+		}
+		.mobile-navbar-icon:is(:focus-within, :active) .nav-arrow {
+			rotate: 90deg;
+			transition: rotate 177ms;
+		}
+		.navbar-fun-line {
+			position: absolute;
+			top: 100%;
+			right: 300%;
+			width: 300%;
+			height: 1px;
+			border-bottom: 9px solid;
+			border-image: linear-gradient(
+					90deg,
+					oklch(var(--colors-primary-400)) 0%,
+					oklch(var(--colors-secondary-400)) 30%,
+					oklch(var(--colors-tertiary-400)) 60%,
+					oklch(var(--colors-primary-400) / 0.3) 90%
+				)
+				1;
+			filter: blur(4px) saturate(100%);
+			transition:
+				right 133ms 77ms ease-in,
+				filter 133ms 0ms ease-in,
+				opacity 177ms 0ms ease-in;
+		}
+		.nav-arrow-wrapper:is(:focus, :active) .navbar-fun-line {
+			opacity: 0.11;
+			filter: blur(14px) saturate(200%);
+			right: 0%;
+			transition:
+				right 177ms 0s ease-in,
+				filter 777ms 50ms ease-in-out,
+				opacity 5s 250ms ease-in-out;
+		}
+	}
+}
+
+.nav-link {
+	font-weight: bold;
+}
+.nav-link[aria-current] {
+	text-decoration-line: underline;
+	text-decoration-color: oklch(var(--colors-semantic-primary));
+	text-decoration-thickness: 4px;
+}
+
+/* Links to the owner's profiles */
+.social-links {
+	row-gap: 0.77rem;
+	column-gap: 0.77rem;
+	a:is(:hover, :focus-visible, :active) svg {
+		color: oklch(var(--colors-semantic-secondary));
+	}
+}
+@media (width >= 768px) {
+	/* The size of the widget, not of the screen, decides what is visible: it grows with the navigation. */
+	.social-widget {
+		container: social-widget / size;
+		grid-template-rows: 70% 30%;
+	}
+	.social-links {
+		flex-wrap: wrap-reverse;
+		overflow: hidden;
+		padding-top: 1rem;
+		padding-right: calc((1.5rem - 2ch) / 2);
+		opacity: 0;
+		svg {
+			width: 3.5vb;
+			height: 3.5vb;
+		}
+	}
+	.social-label {
+		opacity: 0;
+	}
+	.social-face {
+		width: 4vb;
+		height: 4vb;
+		opacity: 0.7;
+		transition: opacity 700ms 350ms;
+	}
+	@container social-widget (width > 4rem) {
+		.social-links,
+		.social-label {
+			opacity: 1;
+			transition: opacity 100ms 50ms;
+		}
+		.social-face {
+			width: 0;
+			height: 0;
+			opacity: 0;
+			transition: 0ms;
+		}
+	}
+}
+@media (width >= 1281px) {
+	.social-links svg {
+		width: 4vb;
+		height: 4vb;
+	}
+	/* The closed bar is 1vw narrower than its items here. */
+	.social-face {
+		translate: -0.5vw;
+	}
+}
+@media (width < 768px) {
+	#navbar-mobile .social-links {
+		left: 3svw;
+		max-width: 88vw;
+		flex-wrap: wrap;
+		border-radius: 0.55rem;
+		svg {
+			width: 5vb;
+			height: 5vb;
+		}
+	}
+	.social-face {
+		margin-bottom: -0.25rem;
+	}
+}
+
+.share-button-desktop,
+#theme-toggle {
+	position: fixed;
+	/* The same place on pages with and without a scroll bar. */
+	right: calc(3svw + 100% - 100vw);
+	z-index: 1;
+}
+
+.share-button-desktop {
+	border-radius: 100%;
+	transition:
+		scale 300ms,
+		background-color 300ms;
+	&:hover {
+		background-color: oklch(var(--colors-semantic-surface-variant));
+	}
+	&:active {
+		scale: 0.88;
+		transition-duration: 100ms;
+		transition-delay: 50ms;
+	}
+}
+
+#theme-toggle {
+	border-radius: 1rem;
+	transition:
+		scale 300ms,
+		filter 300ms,
+		backdrop-filter 300ms,
+		opacity 100ms;
+	&:hover {
+		filter: saturate(1.25);
+		scale: 1.05;
+	}
+	&:active {
+		filter: saturate(1.5);
+		scale: 0.77;
+		transition-duration: 100ms;
+		transition-delay: 50ms;
+	}
+	:is(.sun-frame, .sun-inner, .moon-frame, .moon-inner, .moon-inner-stroke) {
+		filter: grayscale(0.77);
+	}
+	.sun-frame {
+		fill: oklch(var(--colors-primary-800));
+	}
+	.sun-inner,
+	.moon-frame {
+		fill: oklch(var(--colors-primary-50));
+	}
+	.moon-inner {
+		fill: oklch(var(--colors-primary-900));
+	}
+	.moon-inner-stroke {
+		stroke: oklch(var(--colors-secondary-50));
+	}
+	:root:not(.dark) & .moon,
+	:root.dark & .sun {
+		opacity: 0;
+	}
+}
+
+@media print, (scripting: none) {
+	.share-button,
+	#theme-toggle {
+		display: none;
+	}
+}
+@media print {
+	nav {
+		display: none;
+	}
+}
+
+.footer {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-around;
+	align-items: center;
+	text-align: center;
+	font-size: 0.5rem;
+	margin: 1rem 1rem auto 0;
+	a {
+		background: var(--linear-gradient-x);
+		background-clip: text;
+		color: transparent;
+		font-weight: 600;
+		transition: 3s ease;
+		&:hover {
+			filter: contrast(1.2) saturate(3) blur(0.33px);
+		}
+	}
+}

@@ -1,0 +1,4 @@
+[application]
+name = "easy-abc"
+# The server publishes `public/` itself because hidden posts and the settings must stay out.
+public_dir = ""

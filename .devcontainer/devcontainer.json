@@ -1,14 +1,17 @@
 {
 	"name": "easy-astro-blog-creator",
-	"build": {
-		"dockerfile": "Dockerfile"
+	"image": "mcr.microsoft.com/devcontainers/rust:2-1-trixie",
+	"forwardPorts": [4321],
+	"portsAttributes": {
+		"4321": { "label": "Your blog", "onAutoForward": "openBrowserOnce" }
 	},
-
-	"runArgs": ["--publish", "4321:4321"],
-	"remoteUser": "root",
-	"waitFor": "postStartCommand",
-	"postCreateCommand": "echo 'Welcome to easyABC. Installing dependencies.' && npm install && echo 'Dependencies installed. Dev server should start now.'",
-	"postStartCommand": "",
+	"containerEnv": {
+		// Turns off the usage statistics of dx.
+		"TELEMETRY": "false"
+	},
+	// The blog starts when the editor opens, so everything has to be installed by then.
+	"waitFor": "postCreateCommand",
+	"postCreateCommand": "echo 'Welcome to easyABC. Installing the tools.' && rustup toolchain install && sh .devcontainer/install-dx.sh && cargo build --package easy-abc-cli && echo 'Everything is installed. The blog should start now.'",
 	"customizations": {
 		"vscode": {
 			"extensions": [
@@ -17,13 +20,11 @@
 				"github.copilot",
 				"github.copilot-chat",
 				"d-koppenhagen.file-tree-to-text-generator",
-				"astro-build.astro-vscode",
 				"moalamri.inline-fold",
 				"bradlc.vscode-tailwindcss",
-				"ms-vscode.vscode-typescript-next",
-				"dbaeumer.vscode-eslint",
-				"esbenp.prettier-vscode",
-				"csstools.postcss"
+				"rust-lang.rust-analyzer",
+				"dioxuslabs.dioxus",
+				"tamasfe.even-better-toml"
 			]
 		}
 	}

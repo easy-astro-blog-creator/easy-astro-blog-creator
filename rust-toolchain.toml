@@ -1,0 +1,4 @@
+# A fixed version, so that the blog can still be published years from now without changing anything.
+[toolchain]
+channel = "1.100.1"
+components = ["clippy", "rustfmt"]

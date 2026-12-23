@@ -1,0 +1,113 @@
+/* A glow in the colors of the theme behind a picture. */
+@utility shadow-gradient {
+	position: relative;
+	background: oklch(var(--colors-semantic-background));
+	z-index: -1;
+	&::before {
+		content: "";
+		z-index: -1;
+		position: absolute;
+		inset: 0;
+		background: var(--linear-gradient-y);
+		transform: translate3d(0px, 5px, 0) scale(0.98);
+		filter: blur(20px);
+		opacity: 0.5;
+		transition: opacity 0.3s;
+		border-radius: inherit;
+	}
+	&::after {
+		content: "";
+		z-index: -1;
+		position: absolute;
+		inset: 0;
+		background: inherit;
+		border-radius: inherit;
+	}
+}
+
+/* In a layer, so that utilities such as `fixed` can change them. */
+@layer components {
+	/* A thin glowing edge around the navigation and the pictures of the carousel. */
+	.background-gradient,
+	.carousel-background-gradient {
+		--edge-blur: 2px;
+		--edge-opacity: 0.55;
+		--edge-layer: -1;
+		position: relative;
+		&::before,
+		&::after {
+			content: "";
+			z-index: var(--edge-layer);
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+		}
+		&::before {
+			background: var(--linear-gradient-y);
+			filter: blur(var(--edge-blur));
+			opacity: var(--edge-opacity);
+			transition: opacity 0.3s;
+		}
+		&::after {
+			opacity: inherit;
+			background: inherit;
+		}
+	}
+	.carousel-background-gradient {
+		--edge-blur: 1px;
+		--edge-opacity: 0.25;
+		--edge-layer: -9;
+	}
+
+	/* A menu that opens when its button is clicked or reached with the keyboard. */
+	.dropdown {
+		position: relative;
+		.dropdown-content {
+			position: absolute;
+			opacity: 0;
+			visibility: hidden;
+		}
+		&:focus-within .dropdown-content {
+			opacity: 1;
+			visibility: visible;
+		}
+	}
+
+	.carousel {
+		display: flex;
+		width: 100%;
+		overflow-x: scroll;
+		scroll-behavior: smooth;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+	.carousel-item {
+		display: flex;
+		flex: none;
+		scroll-snap-align: start;
+	}
+	.carousel-button,
+	.carousel-number {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		font-size: 0.875rem;
+		line-height: 1em;
+		user-select: none;
+	}
+	.carousel-button {
+		width: 3rem;
+		height: 3rem;
+		border-radius: 9999px;
+	}
+	.carousel-number {
+		height: 2rem;
+		padding-inline: 0.75rem;
+		border-radius: 0.5rem;
+	}
+}
+
+.about-links svg:hover {
+	color: oklch(var(--colors-semantic-secondary));
+}
